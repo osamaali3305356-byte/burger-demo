@@ -15,22 +15,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- بيانات المطعم: كلها مؤقتة لحد ما صاحب المطعم يبعت الأرقام الحقيقية. مفيش أي رقم أو عنوان بيتبعت لمحركات البحث (JSON-LD) قبل ما يتأكد. -->
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"Restaurant",
   "name":"سلطع برجر",
   "servesCuisine":"برجر",
-  "priceRange":"25-130 EGP",
+  "priceRange":"25-190 EGP",
   "url":"https://osamaali3305356-byte.github.io/burger-demo/",
-  "telephone":"+201000000000",
-  "address":{"@type":"PostalAddress","streetAddress":"شارع التسعين الشمالي، التجمع الخامس","addressLocality":"القاهرة الجديدة","addressCountry":"EG"},
+  "hasMenu":"https://osamaali3305356-byte.github.io/burger-demo/#menu",
+  "acceptsReservations":"False",
   "openingHoursSpecification":[
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"12:00","closes":"01:00"},
     {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"14:00","closes":"01:00"}
-  ],
-  "hasMenu":"https://osamaali3305356-byte.github.io/burger-demo/#menu",
-  "acceptsReservations":"False"
+  ]
 }
 </script>
 <style>
@@ -56,6 +55,7 @@
   h1,h2,h3,.logo b,.price{font-family:"Baloo Bhaijaan 2","Cairo",Tahoma,sans-serif}
   a{color:inherit;text-decoration:none}
   .wrap{width:min(var(--maxw),92vw);margin-inline:auto;position:relative;z-index:2}
+  .num{unicode-bidi:isolate;direction:ltr;display:inline-block}
 
   .bubbles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
   .bubbles i{position:absolute;bottom:-60px;border-radius:50%;
@@ -64,14 +64,16 @@
   @keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.8}100%{transform:translateY(-115vh) translateX(26px);opacity:0}}
 
   header{position:sticky;top:0;z-index:30;padding:8px 0;
-    background:linear-gradient(180deg,rgba(8,50,76,.95),rgba(8,50,76,.55) 78%,transparent)}
+    background:rgba(8,50,76,.97);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:0 6px 16px rgba(0,0,0,.28)}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .logo{display:flex;align-items:center;gap:9px;background:var(--wood);
     border:4px solid var(--wood-3);border-radius:14px;padding:5px 14px 5px 10px;
     box-shadow:0 5px 0 var(--wood-3),0 10px 20px rgba(0,0,0,.35);transform:rotate(-1.2deg)}
   .logo b{font-size:1.18rem;color:var(--yellow);text-shadow:2px 2px 0 var(--wood-3);letter-spacing:.4px}
-  nav{display:flex;gap:14px;font-size:.95rem;font-weight:600}
-  nav a{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.34);padding:6px 13px;border-radius:999px}
+  nav{display:flex;gap:12px;font-size:.95rem;font-weight:700}
+  nav a{background:#0b3d5a;border:2px solid #2b6c8c;padding:6px 13px;border-radius:999px}
   nav a:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
   .btn{display:inline-block;font-weight:800;border-radius:999px;padding:12px 24px;font-size:1rem;
     background:var(--yellow);color:var(--ink);border:3px solid #b8891a;box-shadow:0 5px 0 #b8891a;cursor:pointer;font-family:inherit}
@@ -111,10 +113,10 @@
   @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:560px){.grid{grid-template-columns:1fr}}
   .item{background:var(--wood);border:4px solid var(--wood-3);border-radius:18px;padding:14px;color:var(--white);
-    position:relative;box-shadow:0 6px 0 var(--wood-3);display:flex;flex-direction:column;gap:5px}
+    position:relative;box-shadow:0 6px 0 var(--wood-3);display:flex;flex-direction:column;gap:5px;height:100%}
   .item h3{margin:0;font-size:1.05rem;color:var(--yellow);text-shadow:1px 1px 0 var(--wood-3)}
   .item p{margin:0;font-size:.88rem;color:#f0e3cd;line-height:1.6}
-  .item .art{display:grid;place-items:center;padding:2px 0 6px}
+  .item .art{display:grid;place-items:center;padding:2px 0 6px;min-height:74px}
   .item .art svg{width:82px;height:62px}
   .item .price{margin-top:auto;padding-top:8px;font-weight:900;font-size:1.05rem;color:#fff;text-shadow:1px 1px 0 var(--wood-3)}
   .sizes{display:flex;gap:6px;font-size:.78rem;color:#ffeeb8}
@@ -132,24 +134,34 @@
   .way ul{margin:6px 0 12px;padding-inline-start:18px}
 
   form.order{background:#fff;border:4px solid var(--sand-2);border-radius:20px;padding:18px;box-shadow:0 8px 0 var(--sand-2);color:#5d4a2c}
-  form.order label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+  form.order label.fl{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
   form.order input[type=text],form.order input[type=tel],form.order textarea{
     width:100%;padding:11px 12px;border:3px solid #e6d7b4;border-radius:12px;font:inherit;font-size:.95rem;background:#fffdf7;color:#3a2a16}
   form.order input:focus,form.order textarea:focus{outline:none;border-color:var(--wood-2)}
   .toggle{display:flex;gap:8px;margin:6px 0 4px}
   .toggle button{flex:1;padding:10px;border-radius:12px;border:3px solid #e6d7b4;background:#fffdf7;font:inherit;font-weight:700;color:#5d4a2c;cursor:pointer}
   .toggle button[aria-pressed=true]{background:var(--wood);color:#fff;border-color:var(--wood-3)}
-  .picks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
-  @media (max-width:520px){.picks{grid-template-columns:1fr}}
-  .picks label{display:flex;align-items:center;gap:7px;font-weight:600;font-size:.88rem;background:#fffdf7;border:2px solid #e6d7b4;border-radius:10px;padding:7px 9px;margin:0;cursor:pointer}
-  .picks input{accent-color:var(--wood)}
+
+  .rows{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+    background:#fffdf7;border:2px solid #e6d7b4;border-radius:12px;padding:8px 10px}
+  .row .nm{font-weight:700;font-size:.9rem}
+  .row .nm small{display:block;font-weight:600;color:#8a7448;font-size:.76rem}
+  .ctrl{display:flex;align-items:center;gap:6px}
+  .qty{display:flex;align-items:center;gap:0;border:2px solid #e6d7b4;border-radius:999px;overflow:hidden;background:#fff}
+  .qty button{width:32px;height:32px;border:0;background:#fff;font:700 1.1rem/1 inherit;color:var(--wood-3);cursor:pointer}
+  .qty button:hover{background:#f3e7cd}
+  .qty span{min-width:26px;text-align:center;font-weight:800;font-size:.9rem;color:#3a2a16}
+  .sz{display:flex;border:2px solid #e6d7b4;border-radius:999px;overflow:hidden;background:#fff}
+  .sz button{border:0;background:#fff;font:700 .76rem/1 inherit;color:#5d4a2c;padding:8px 9px;cursor:pointer}
+  .sz button[aria-pressed=true]{background:var(--wood);color:#fff}
   .total{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;padding-top:12px;border-top:3px dashed #e6d7b4;font-weight:800;color:var(--wood-3)}
   .total b{font-size:1.25rem}
   .hint{font-size:.78rem;color:#8a7448;margin:6px 0 0}
+  .err{color:#b3261e;font-weight:700;font-size:.85rem;margin:8px 0 0;display:none}
 
   .info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   @media (max-width:800px){.info{grid-template-columns:1fr}}
-  .info .way h3{display:flex;align-items:center;gap:8px}
 
   .band{background:var(--wood);border-top:6px solid var(--wood-3);border-bottom:6px solid var(--wood-3);margin-top:30px;padding:30px 0}
   .band-in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -197,7 +209,7 @@
       <a href="#branch">الفرع</a>
     </nav>
     <div class="head-cta">
-      <a class="btn wa small" data-wa="اطلب من سلطع برجر: " href="#" target="_blank" rel="noopener">واتساب</a>
+      <a class="btn wa small" data-wa="اطلب من سلطع برجر" href="#" target="_blank" rel="noopener">واتساب</a>
       <a class="btn small" href="#order">اطلب دلوقتي</a>
     </div>
   </div>
@@ -234,60 +246,67 @@
     <section class="sand-card" id="menu">
       <span class="eyebrow">المنيو</span>
       <h2>الكومبو والأصناف</h2>
-      <p class="sub">الأسعار بالجنيه. الحجم العادي أو الكبير (+٢٥ جنيه).</p>
+      <p class="sub">الأسعار بالجنيه. الحجم العادي أو الكبير (+٢٥ جنيه لكل صنف).</p>
       <div class="rope" aria-hidden="true"></div>
       <div class="grid">
         <article class="item">
           <span class="badge">الأكثر طلبًا</span>
-          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 32c0-14 17-24 38-24s38 10 38 24z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/><rect x="10" y="32" width="80" height="6" rx="3" fill="#7fbf5f"/><rect x="10" y="40" width="80" height="9" rx="4" fill="#6d4520"/><path d="M12 50h76c3 0 5 3 5 6s-2 6-5 6H12c-3 0-5-3-5-6s2-6 5-6z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/></svg></div>
+          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 32c0-14 17-24 38-24s38 10 38 24z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/><rect x="10" y="32" width="80" height="6" rx="3" fill="#7fbf5f"/><rect x="10" y="40" width="80" height="9" rx="4" fill="#6d4520"/><path d="M12 50h76c3 0 5 3 5 6s-2 6-5 6H12c-3 0-5-3-5-6s2-6 5-6z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/><rect x="62" y="6" width="14" height="18" rx="3" fill="#e2503b"/></svg></div>
           <h3>كومبو سلطع</h3>
           <p>برجر لحمة ١٢٠ جرام + بطاطس + مشروب.</p>
           <div class="sizes"><span>عادي ١٢٠</span><span>كبير ١٤٥</span></div>
           <div class="price">من ١٢٠ جنيه</div>
         </article>
         <article class="item">
-          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 30c0-14 17-24 38-24s38 10 38 24z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/><rect x="10" y="30" width="80" height="6" fill="#7fbf5f"/><rect x="10" y="38" width="80" height="10" rx="4" fill="#6d4520"/><rect x="10" y="50" width="80" height="10" rx="4" fill="#9c5330"/><path d="M12 60h76c3 0 5 3 5 5s-2 5-5 5H12c-3 0-5-2-5-5s2-5 5-5z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/></svg></div>
+          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 30c0-14 17-24 38-24s38 10 38 24z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/><rect x="10" y="30" width="80" height="6" fill="#7fbf5f"/><rect x="10" y="38" width="80" height="10" rx="4" fill="#6d4520"/><rect x="10" y="50" width="80" height="9" rx="4" fill="#9c5330"/><path d="M12 59h76c3 0 5 3 5 5s-2 5-5 5H12c-3 0-5-2-5-5s2-5 5-5z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/><rect x="20" y="8" width="12" height="14" rx="3" fill="#ffd93d"/></svg></div>
           <h3>كومبو دوبل</h3>
           <p>دوبل برجر + حلقات بصل + مشروب.</p>
           <div class="sizes"><span>عادي ١٦٥</span><span>كبير ١٩٠</span></div>
           <div class="price">من ١٦٥ جنيه</div>
         </article>
         <article class="item">
-          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 32c0-13 17-22 38-22s38 9 38 22z" fill="#e9c46a" stroke="#8b5a2b" stroke-width="3"/><rect x="10" y="32" width="80" height="8" rx="4" fill="#c98b3d"/><rect x="10" y="42" width="80" height="9" rx="4" fill="#a9702f"/><path d="M12 53h76c3 0 5 2 5 5s-2 5-5 5H12c-3 0-5-2-5-5s2-5 5-5z" fill="#e9c46a" stroke="#8b5a2b" stroke-width="3"/></svg></div>
+          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 32c0-13 17-22 38-22s38 9 38 22z" fill="#e9c46a" stroke="#8b5a2b" stroke-width="3"/><rect x="10" y="32" width="80" height="8" rx="4" fill="#c98b3d"/><rect x="10" y="42" width="80" height="9" rx="4" fill="#a9702f"/><path d="M12 53h76c3 0 5 2 5 5s-2 5-5 5H12c-3 0-5-2-5-5s2-5 5-5z" fill="#e9c46a" stroke="#8b5a2b" stroke-width="3"/><circle cx="70" cy="14" r="7" fill="#ffd93d"/></svg></div>
           <h3>كومبو دجاج</h3>
           <p>برجر دجاج مقرمش + بطاطس + مشروب.</p>
           <div class="sizes"><span>عادي ١٣٥</span><span>كبير ١٦٠</span></div>
           <div class="price">من ١٣٥ جنيه</div>
         </article>
+
         <article class="item">
+          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M14 34c0-13 16-22 36-22s36 9 36 22z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/><rect x="12" y="34" width="76" height="7" rx="3" fill="#7fbf5f"/><rect x="12" y="43" width="76" height="10" rx="4" fill="#6d4520"/><path d="M14 54h72c3 0 5 3 5 6s-2 6-5 6H14c-3 0-5-3-5-6s2-6 5-6z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/></svg></div>
           <h3>سلطع برجر</h3>
           <p>لحمة ١٢٠ جرام، شيدر، خس، طماطم، صوص سلطع.</p>
           <div class="sizes"><span>عادي ٨٥</span><span>كبير ١١٠</span></div>
           <div class="price">من ٨٥ جنيه</div>
         </article>
         <article class="item">
+          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M14 30c0-12 16-21 36-21s36 9 36 21z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/><rect x="12" y="30" width="76" height="6" fill="#7fbf5f"/><rect x="12" y="37" width="76" height="9" rx="4" fill="#6d4520"/><rect x="12" y="47" width="76" height="9" rx="4" fill="#9c5330"/><path d="M14 56h72c3 0 5 3 5 5s-2 5-5 5H14c-3 0-5-2-5-5s2-5 5-5z" fill="#f0b23c" stroke="#8b5a2b" stroke-width="3"/></svg></div>
           <h3>دوبل سلطع</h3>
           <p>قطعتين لحمة، جبنة مضاعفة، بصل مكرمل.</p>
           <div class="sizes"><span>عادي ١٣٠</span><span>كبير ١٥٥</span></div>
           <div class="price">من ١٣٠ جنيه</div>
         </article>
         <article class="item">
+          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M14 34c0-12 16-21 36-21s36 9 36 21z" fill="#e9c46a" stroke="#8b5a2b" stroke-width="3"/><rect x="12" y="34" width="76" height="7" rx="3" fill="#c98b3d"/><rect x="12" y="43" width="76" height="10" rx="4" fill="#a9702f"/><path d="M14 54h72c3 0 5 3 5 6s-2 6-5 6H14c-3 0-5-3-5-6s2-6 5-6z" fill="#e9c46a" stroke="#8b5a2b" stroke-width="3"/></svg></div>
           <h3>برجر دجاج مقرمش</h3>
           <p>صدور دجاج مقرمشة، مايونيز ليمون، خس آيسبرج.</p>
           <div class="sizes"><span>عادي ٩٥</span><span>كبير ١٢٠</span></div>
           <div class="price">من ٩٥ جنيه</div>
         </article>
         <article class="item">
+          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><circle cx="30" cy="38" r="17" fill="none" stroke="#e8a23b" stroke-width="8"/><circle cx="64" cy="28" r="14" fill="none" stroke="#e8a23b" stroke-width="7"/><circle cx="70" cy="54" r="11" fill="none" stroke="#f0b23c" stroke-width="6"/></svg></div>
           <h3>حلقات بصل</h3>
           <p>٨ حلقات مقرمشة مع صوص باربكيو.</p>
           <div class="price">٤٠ جنيه</div>
         </article>
         <article class="item">
+          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M30 22h40l-5 40H35z" fill="#e2503b" stroke="#9e2f1e" stroke-width="3"/><path d="M26 22h48" stroke="#9e2f1e" stroke-width="5" stroke-linecap="round"/><rect x="44" y="6" width="6" height="22" fill="#ffd93d"/><rect x="40" y="34" width="24" height="8" fill="#ffd93d" opacity=".85"/></svg></div>
           <h3>بطاطس سلطع</h3>
           <p>بطاطس طازة مقطعة عندنا، مع صوص الجبنة.</p>
           <div class="price">٣٥ جنيه</div>
         </article>
         <article class="item">
+          <div class="art"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M34 18h32l-4 44H38z" fill="#7ec8e3" stroke="#2b6c8c" stroke-width="3"/><rect x="30" y="14" width="40" height="7" rx="3" fill="#2b6c8c"/><rect x="47" y="2" width="5" height="16" fill="#ffd93d"/></svg></div>
           <h3>مشروب</h3>
           <p>بيبسي / سبرايت / مياه ٣٣٠ مل.</p>
           <div class="price">٢٥ جنيه</div>
@@ -305,35 +324,64 @@
     <section class="sand-card" id="order">
       <span class="eyebrow">اطلب</span>
       <h2>طلبك في دقيقة</h2>
-      <p class="sub">اختار توصيل أو استلام، حدد الأصناف، وابعت الطلب على واتساب — إحنا بنأكد ونجهز.</p>
+      <p class="sub">اختار توصيل أو استلام، حدد الكمية والحجم لكل صنف، وابعت الطلب على واتساب.</p>
       <form class="order" id="orderForm" onsubmit="return false">
         <div class="toggle" role="group" aria-label="نوع الطلب">
           <button type="button" id="btnDelivery" data-mode="delivery" aria-pressed="true">توصيل</button>
           <button type="button" id="btnPickup" data-mode="pickup" aria-pressed="false">استلام من الفرع</button>
         </div>
-        <label for="custName">الاسم</label>
+        <label class="fl" for="custName">الاسم</label>
         <input type="text" id="custName" placeholder="اسمك" autocomplete="name">
-        <label for="custPhone">رقم الموبايل</label>
+        <label class="fl" for="custPhone">رقم الموبايل</label>
         <input type="tel" id="custPhone" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="tel">
         <div id="addrWrap">
-          <label for="custAddr">العنوان (للتوصيل)</label>
+          <label class="fl" for="custAddr">العنوان (للتوصيل)</label>
           <textarea id="custAddr" rows="2" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
         </div>
-        <label>الأصناف</label>
-        <div class="picks" id="picks">
-          <label><input type="checkbox" data-name="كومبو سلطع" data-price="120"> كومبو سلطع — ١٢٠</label>
-          <label><input type="checkbox" data-name="كومبو دوبل" data-price="165"> كومبو دوبل — ١٦٥</label>
-          <label><input type="checkbox" data-name="كومبو دجاج" data-price="135"> كومبو دجاج — ١٣٥</label>
-          <label><input type="checkbox" data-name="سلطع برجر" data-price="85"> سلطع برجر — ٨٥</label>
-          <label><input type="checkbox" data-name="دوبل سلطع" data-price="130"> دوبل سلطع — ١٣٠</label>
-          <label><input type="checkbox" data-name="برجر دجاج" data-price="95"> برجر دجاج — ٩٥</label>
-          <label><input type="checkbox" data-name="حلقات بصل" data-price="40"> حلقات بصل — ٤٠</label>
-          <label><input type="checkbox" data-name="بطاطس" data-price="35"> بطاطس — ٣٥</label>
-          <label><input type="checkbox" data-name="مشروب" data-price="25"> مشروب — ٢٥</label>
-          <label><input type="checkbox" data-name="حجم كبير" data-price="25"> حجم كبير — +٢٥</label>
+
+        <label class="fl">الأصناف</label>
+        <div class="rows" id="rows">
+          <div class="row" data-name="كومبو سلطع" data-price="120" data-size="1">
+            <div class="nm">كومبو سلطع<small>برجر + بطاطس + مشروب</small></div>
+            <div class="ctrl"><div class="sz"><button type="button" data-sz="reg" aria-pressed="true">عادي</button><button type="button" data-sz="lg" aria-pressed="false">كبير +٢٥</button></div><div class="qty"><button type="button" data-step="-1" aria-label="تقليل">−</button><span class="q">0</span><button type="button" data-step="1" aria-label="زيادة">+</button></div></div>
+          </div>
+          <div class="row" data-name="كومبو دوبل" data-price="165" data-size="1">
+            <div class="nm">كومبو دوبل<small>دوبل + حلقات بصل + مشروب</small></div>
+            <div class="ctrl"><div class="sz"><button type="button" data-sz="reg" aria-pressed="true">عادي</button><button type="button" data-sz="lg" aria-pressed="false">كبير +٢٥</button></div><div class="qty"><button type="button" data-step="-1" aria-label="تقليل">−</button><span class="q">0</span><button type="button" data-step="1" aria-label="زيادة">+</button></div></div>
+          </div>
+          <div class="row" data-name="كومبو دجاج" data-price="135" data-size="1">
+            <div class="nm">كومبو دجاج<small>دجاج + بطاطس + مشروب</small></div>
+            <div class="ctrl"><div class="sz"><button type="button" data-sz="reg" aria-pressed="true">عادي</button><button type="button" data-sz="lg" aria-pressed="false">كبير +٢٥</button></div><div class="qty"><button type="button" data-step="-1" aria-label="تقليل">−</button><span class="q">0</span><button type="button" data-step="1" aria-label="زيادة">+</button></div></div>
+          </div>
+          <div class="row" data-name="سلطع برجر" data-price="85" data-size="1">
+            <div class="nm">سلطع برجر<small>لحمة ١٢٠ جرام + شيدر</small></div>
+            <div class="ctrl"><div class="sz"><button type="button" data-sz="reg" aria-pressed="true">عادي</button><button type="button" data-sz="lg" aria-pressed="false">كبير +٢٥</button></div><div class="qty"><button type="button" data-step="-1" aria-label="تقليل">−</button><span class="q">0</span><button type="button" data-step="1" aria-label="زيادة">+</button></div></div>
+          </div>
+          <div class="row" data-name="دوبل سلطع" data-price="130" data-size="1">
+            <div class="nm">دوبل سلطع<small>قطعتين لحمة + جبنة مضاعفة</small></div>
+            <div class="ctrl"><div class="sz"><button type="button" data-sz="reg" aria-pressed="true">عادي</button><button type="button" data-sz="lg" aria-pressed="false">كبير +٢٥</button></div><div class="qty"><button type="button" data-step="-1" aria-label="تقليل">−</button><span class="q">0</span><button type="button" data-step="1" aria-label="زيادة">+</button></div></div>
+          </div>
+          <div class="row" data-name="برجر دجاج" data-price="95" data-size="1">
+            <div class="nm">برجر دجاج<small>دجاج مقرمش + مايونيز ليمون</small></div>
+            <div class="ctrl"><div class="sz"><button type="button" data-sz="reg" aria-pressed="true">عادي</button><button type="button" data-sz="lg" aria-pressed="false">كبير +٢٥</button></div><div class="qty"><button type="button" data-step="-1" aria-label="تقليل">−</button><span class="q">0</span><button type="button" data-step="1" aria-label="زيادة">+</button></div></div>
+          </div>
+          <div class="row" data-name="حلقات بصل" data-price="40" data-size="0">
+            <div class="nm">حلقات بصل<small>٨ حلقات + صوص باربكيو</small></div>
+            <div class="ctrl"><div class="qty"><button type="button" data-step="-1" aria-label="تقليل">−</button><span class="q">0</span><button type="button" data-step="1" aria-label="زيادة">+</button></div></div>
+          </div>
+          <div class="row" data-name="بطاطس" data-price="35" data-size="0">
+            <div class="nm">بطاطس<small>مع صوص الجبنة</small></div>
+            <div class="ctrl"><div class="qty"><button type="button" data-step="-1" aria-label="تقليل">−</button><span class="q">0</span><button type="button" data-step="1" aria-label="زيادة">+</button></div></div>
+          </div>
+          <div class="row" data-name="مشروب" data-price="25" data-size="0">
+            <div class="nm">مشروب<small>بيبسي / سبرايت / مياه</small></div>
+            <div class="ctrl"><div class="qty"><button type="button" data-step="-1" aria-label="تقليل">−</button><span class="q">0</span><button type="button" data-step="1" aria-label="زيادة">+</button></div></div>
+          </div>
         </div>
+
         <div class="total"><span>الإجمالي التقريبي</span><b id="totalOut">٠ جنيه</b></div>
         <button type="button" class="btn wa" id="sendWa" style="width:100%">ابعت الطلب على واتساب</button>
+        <p class="err" id="errBox"></p>
         <p class="hint">رسوم التوصيل بتتحدد حسب المنطقة، وبتتأكد معاك في الرسالة.</p>
       </form>
     </section>
@@ -365,7 +413,7 @@
         <div class="way">
           <h3>العنوان</h3>
           <p>شارع التسعين الشمالي، التجمع الخامس، القاهرة الجديدة — الدور الأرضي.</p>
-          <a class="btn small ghost" style="color:var(--wood-3);border-color:var(--wood-3)" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%AA%D8%B3%D8%B9%D9%8A%D9%86" target="_blank" rel="noopener">افتح الخريطة</a>
+          <a class="btn small ghost" style="color:var(--wood-3);border-color:var(--wood-3)" href="https://www.google.com/maps/dir/?api=1&amp;destination=30.0123%2C31.4350" target="_blank" rel="noopener">الاتجاهات على الخريطة</a>
         </div>
         <div class="way">
           <h3>المواعيد</h3>
@@ -374,7 +422,7 @@
         </div>
         <div class="way">
           <h3>التواصل</h3>
-          <p>واتساب وتليفون: <a href="tel:+201000000000" style="font-weight:800;text-decoration:underline">0100 000 0000</a></p>
+          <p>واتساب وتليفون: <a href="tel:+201000000000" style="font-weight:800;text-decoration:underline"><span class="num">0100 000 0000</span></a></p>
           <a class="btn small wa" data-wa="عايز أستفسر عن سلطع برجر" href="#" target="_blank" rel="noopener">كلّمنا على واتساب</a>
         </div>
       </div>
@@ -387,34 +435,34 @@
         <h2>جاهز للطلب؟</h2>
         <p>ابعت طلبك على واتساب، وبنرد عليك بالتأكيد ووقت الوصول.</p>
       </div>
-      <a class="btn red" data-wa="اطلب من سلطع برجر: " href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <a class="btn red" data-wa="اطلب من سلطع برجر" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    سلطع برجر — برجر طازة يتعمل على الطلب. <a href="tel:+201000000000">0100 000 0000</a>
+    سلطع برجر — برجر طازة يتعمل على الطلب. <a href="tel:+201000000000"><span class="num">0100 000 0000</span></a>
   </div>
 </footer>
 
 <nav class="mobilebar" aria-label="شريط سريع">
   <a href="#order">اطلب</a>
-  <a class="wa" data-wa="اطلب من سلطع برجر: " href="#" target="_blank" rel="noopener">واتساب</a>
+  <a class="wa" data-wa="اطلب من سلطع برجر" href="#" target="_blank" rel="noopener">واتساب</a>
   <a href="#branch">الفرع</a>
 </nav>
 
 <script>
 (function(){
-  var WA = "201000000000"; // رقم واتساب المطعم — يتبدل برقم العميل
+  var WA = "201000000000"; // رقم واتساب المطعم — يتبدل برقم العميل قبل النشر
   var mode = "delivery";
   var $ = function(s){ return document.querySelector(s); };
   var all = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
-
+  var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
   function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
 
-  // روابط واتساب العامة
-  all("[data-wa]").forEach(function(a){ a.setAttribute("href", waLink(a.getAttribute("data-wa") + "")); });
+  all("[data-wa]").forEach(function(a){ a.setAttribute("href", waLink(a.getAttribute("data-wa"))); });
 
   function setMode(m){
     mode = m;
@@ -426,36 +474,68 @@
     el.addEventListener("click", function(){ setMode(el.getAttribute("data-mode")); });
   });
 
-  function picked(){
-    return all("#picks input:checked").map(function(i){
-      return { name: i.getAttribute("data-name"), price: Number(i.getAttribute("data-price")) };
-    });
+  function rows(){ return all("#rows .row"); }
+  function rowQty(r){ return Number(r.querySelector(".q").textContent) || 0; }
+  function rowLarge(r){ var b = r.querySelector('.sz button[data-sz="lg"]'); return !!(b && b.getAttribute("aria-pressed") === "true"); }
+  function rowUnit(r){
+    var base = Number(r.getAttribute("data-price"));
+    return base + (rowLarge(r) ? 25 : 0);
   }
-  function total(){ return picked().reduce(function(s,i){ return s + i.price; }, 0); }
-  function fmt(n){ return n.toLocaleString("ar-EG") + " جنيه"; }
+  function total(){ return rows().reduce(function(s,r){ return s + rowQty(r) * rowUnit(r); }, 0); }
+  function refresh(){ $("#totalOut").textContent = ar(total()) + " جنيه"; }
 
-  all("#picks input").forEach(function(i){
-    i.addEventListener("change", function(){ $("#totalOut").textContent = fmt(total()); });
+  rows().forEach(function(r){
+    r.querySelectorAll("[data-step]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var q = rowQty(r) + Number(b.getAttribute("data-step"));
+        if (q < 0) q = 0;
+        if (q > 20) q = 20;
+        r.querySelector(".q").textContent = q;
+        refresh();
+      });
+    });
+    var sz = r.querySelectorAll(".sz button");
+    sz.forEach(function(b){
+      b.addEventListener("click", function(){
+        sz.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        refresh();
+      });
+    });
   });
 
+  function showErr(msg){ var e = $("#errBox"); e.textContent = msg; e.style.display = "block"; }
+  function clearErr(){ var e = $("#errBox"); e.style.display = "none"; }
+
   $("#sendWa").addEventListener("click", function(){
+    clearErr();
     var name = $("#custName").value.trim();
-    var phone = $("#custPhone").value.trim();
+    var phone = $("#custPhone").value.trim().replace(/\s/g, "");
     var addr = $("#custAddr").value.trim();
-    var items = picked();
-    if (!name || !phone){ alert("اكتب الاسم ورقم الموبايل الأول."); return; }
-    if (!items.length){ alert("اختار صنف واحد على الأقل."); return; }
-    if (mode === "delivery" && !addr){ alert("اكتب العنوان عشان نقدر نوصّل."); return; }
+    var picked = rows().filter(function(r){ return rowQty(r) > 0; });
+    if (!name){ showErr("اكتب الاسم الأول."); return; }
+    if (!/^01[0-9]{9}$/.test(phone)){ showErr("رقم الموبايل لازم يبقى ١١ رقم ويبدأ بـ 01."); return; }
+    if (!picked.length){ showErr("اختار صنف واحد على الأقل."); return; }
+    if (mode === "delivery" && !addr){ showErr("اكتب العنوان عشان نقدر نوصّل."); return; }
+    if (mode === "delivery" && total() < 100){ showErr("الحد الأدنى للتوصيل ١٠٠ جنيه. زوّد صنف أو اختار استلام."); return; }
+
     var lines = ["طلب جديد من سلطع برجر", "النوع: " + (mode === "delivery" ? "توصيل" : "استلام من الفرع"), "الاسم: " + name, "الموبايل: " + phone];
     if (mode === "delivery") lines.push("العنوان: " + addr);
     lines.push("الأصناف:");
-    items.forEach(function(i){ lines.push("- " + i.name + " (" + i.price + ")"); });
-    lines.push("الإجمالي: " + total() + " جنيه");
+    picked.forEach(function(r){
+      var q = rowQty(r), unit = rowUnit(r), sum = q * unit;
+      var size = r.getAttribute("data-size") === "1" ? (rowLarge(r) ? " كبير" : " عادي") : "";
+      lines.push("- " + ar(q) + " × " + r.getAttribute("data-name") + size + " (" + ar(sum) + ")");
+    });
+    lines.push("الإجمالي: " + ar(total()) + " جنيه");
     if (mode === "delivery") lines.push("(رسوم التوصيل تتأكد حسب المنطقة)");
-    window.open(waLink(lines.join("\n")), "_blank");
+
+    var w = window.open(waLink(lines.join("\n")), "_blank");
+    if (!w){ showErr("المتصفح منع فتح واتساب. اضغط على لينك الواتساب في الهيدر أو الشريط السفلي."); }
   });
 
   setMode("delivery");
+  refresh();
 })();
 </script>
 </body>
