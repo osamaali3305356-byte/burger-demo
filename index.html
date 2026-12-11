@@ -86,6 +86,13 @@
   .btn.ghost{background:transparent;color:var(--white);border:3px solid rgba(255,255,255,.6);box-shadow:none}
   .head-cta{display:flex;gap:8px;align-items:center}
   @media (max-width:820px){ nav{display:none} .head-cta .btn.ghost{display:none} }
+  .logo b{white-space:nowrap}
+  @media (max-width:520px){
+    .head-cta .btn.small:not(.wa){display:none}
+    .logo b{font-size:1.05rem}
+    .logo svg{width:24px;height:24px}
+    .bar{gap:8px}
+  }
 
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:34px 0 26px}
   .hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.22;margin:0 0 10px;color:var(--yellow);text-shadow:3px 3px 0 var(--wood-3),6px 6px 0 rgba(0,0,0,.18)}
