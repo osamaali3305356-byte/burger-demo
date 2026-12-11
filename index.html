@@ -155,6 +155,11 @@
   .sz{display:flex;border:2px solid #e6d7b4;border-radius:999px;overflow:hidden;background:#fff}
   .sz button{border:0;background:#fff;font:700 .76rem/1 inherit;color:#5d4a2c;padding:8px 9px;cursor:pointer}
   .sz button[aria-pressed=true]{background:var(--wood);color:#fff}
+  @media (max-width:560px){
+    .row{grid-template-columns:1fr;gap:6px}
+    .row .ctrl{justify-content:space-between;width:100%}
+    .row .nm{font-size:.95rem}
+  }
   .total{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;padding-top:12px;border-top:3px dashed #e6d7b4;font-weight:800;color:var(--wood-3)}
   .total b{font-size:1.25rem}
   .hint{font-size:.78rem;color:#8a7448;margin:6px 0 0}
